@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Double Lantern: a spot-the-difference game with six hand-drawn procedural scenes. Find every difference between the original and its twin.">
+<title>Double Lantern — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-lamp" aria-hidden="true"></span>
+      <div>
+        <h1>Double Lantern</h1>
+        <p class="tagline">Spot every difference between the twins</p>
+      </div>
+    </div>
+    <div id="counter" aria-live="polite">
+      <span id="counter-found">Found 0 / 9</span>
+      <span id="counter-left">9 differences remaining</span>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><label>Score</label><strong id="hud-score">0</strong></div>
+      <div class="stat"><label>Streak</label><strong id="hud-streak">×0</strong></div>
+      <div class="stat timer-stat"><label>Lantern time</label><strong id="hud-time">2:45</strong></div>
+    </div>
+  </header>
+
+  <nav id="scene-bar" aria-label="Scenes"></nav>
+
+  <main id="stage">
+    <section class="panel-wrap">
+      <div class="panel-tag tag-original">ORIGINAL</div>
+      <canvas id="panel-left" width="560" height="400" tabindex="0"
+        aria-label="Original picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </section>
+    <div id="stage-divider" aria-hidden="true"><span>vs</span></div>
+    <section class="panel-wrap">
+      <div class="panel-tag tag-twin">TWIN</div>
+      <canvas id="panel-right" width="560" height="400" tabindex="0"
+        aria-label="Twin picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </section>
+    <div id="overlay" hidden></div>
+  </main>
+
+  <footer id="controls">
+    <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span> <kbd>H</kbd></button>
+    <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+    <button id="btn-restart" type="button">Restart scene <kbd>R</kbd></button>
+    <button id="btn-mute" type="button">Sound on <kbd>M</kbd></button>
+    <p id="status-line" aria-live="polite">Click anything that differs — in either picture.</p>
+    <p class="keys-help">Arrows move the magnifier · Tab switches picture · Enter marks</p>
+  </footer>
+</div>
+<noscript><p style="text-align:center;padding:20px">Double Lantern needs JavaScript to draw its two pictures.</p></noscript>
+<script src="src/audio.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
